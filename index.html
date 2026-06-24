@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Disposal & Earth's Capacity</title>
+    <style>
+        /* ==========================================================================
+           1. CSS STYLING (ဒီဇိုင်းနှင့် အလှဆင်ခြင်း)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px; /* Footer နှင့် မထပ်စေရန် */
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #1e5c3e, #27ae60);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Main Content Layout */
+        main {
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .intro h2, .calculator h2 {
+            color: #1e5c3e;
+            margin-bottom: 15px;
+        }
+
+        /* Information Grid (2 Columns Layout) */
+        .info-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 20px 0;
+        }
+
+        .info-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        /* Interactive Calculator Elements */
+        .form-group {
+            margin: 15px 0;
+        }
+
+        input[type="number"] {
+            padding: 8px 12px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 120px;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #219653;
+        }
+
+        /* Results Display CSS */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 5px solid;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .good {
+            background-color: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive Layout */
+        @media(max-width: 768px) {
+            .info-col {
+                display: block;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .info-grid {
+                display: block;
+                border-spacing: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Earth's Absorptive Capacity</h1>
+            <p>စွန့်ပစ်ပစ္စည်းများနှင့် ကမ္ဘာမြေ၏ ထိန်းညှိနိုင်စွမ်း</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="card intro">
+            <h2>Absorptive Capacity ဆိုတာဘာလဲ။</h2>
+            <p>ကမ္ဘာမြေကြီးဟာ လူသားတွေစွန့်ပစ်လိုက်တဲ့ အမှိုက်နဲ့ ညစ်ညမ်းမှုတွေကို သဘာဝအတိုင်း ပြန်လည်စုပ်ယူ၊ ချေဖျက်ပြီး ဂေဟစနစ်ကို မပျက်စီးအောင် ထိန်းညှိပေးနိုင်တဲ့ အကန့်အသတ်ရှိသော စွမ်းရည်တစ်ခု ရှိပါတယ်။ ဒါကို <strong>"Earth's Absorptive Capacity"</strong> (ကမ္ဘာမြေ၏ ဝါးမြိုခံနိုင်ရည်စွမ်းအား) လို့ ခေါ်ပါတယ်။</p>
+        </section>
+
+        <section class="card calculator">
+            <h2>အမှိုက်စွန့်ပစ်မှု ဆန်းစစ်ခြင်း</h2>
+            <p>သင့်အိမ်က နေ့စဉ်ထွက်တဲ့ အမှိုက်ပမာဏကို ရွေးချယ်ပြီး ကမ္ဘာမြေအပေါ် သက်ရောက်မှုကို ကြည့်ပါ။</p>
+            
+            <div class="form-group">
+                <label for="wasteInput">နေ့စဉ်အမှိုက်ထွက်ရှိမှု (ကီလိုဂရမ်): </label>
+                <input type="number" id="wasteInput" min="0" placeholder="ဥပမာ - ၂">
+            </div>
+            <button onclick="checkImpact()">အကျိုးသက်ရောက်မှု ကြည့်ရန်</button>
+
+            <div id="result" class="result-box hidden"></div>
+        </section>
+
+        <div class="info-grid">
+            <div class="info-col">
+                <div class="card">
+                    <h3>⚠️ အကျိုးဆက်များ</h3>
+                    <p>သတ်မှတ်ပမာဏထက် ကျော်လွန်ပြီး အမှိုက်တွေ စွန့်ပစ်မယ်ဆိုရင် ကမ္ဘာမြေက ပြန်မချေဖျက်နိုင်တော့ဘဲ ရာသီဥတုဖောက်ပြန်ခြင်း၊ ရေနှင့် မြေထုညစ်ညမ်းခြင်းများ ဖြစ်လာပါလိမ့်မယ်။</p>
+                </div>
+            </div>
+            <div class="info-col">
+                <div class="card">
+                    <h3>💡 တို့ဘာလုပ်နိုင်လဲ</h3>
+                    <p>Reduce, Reuse, Recycle (3Rs) စနစ်ကို သုံးခြင်း၊ ပလတ်စတစ်လျှော့ချခြင်းနှင့် သဘာဝမြေဆွေးပြုလုပ်ခြင်းတို့ဖြင့် ကမ္ဘာမြေရဲ့ ဝန်ထုပ်ဝန်ပိုးကို လျှော့ချနိုင်ပါတယ်။</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Environmental Awareness Initiative. All Earth Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function checkImpact() {
+            const wasteInput = document.getElementById('wasteInput').value;
+            const resultBox = document.getElementById('result');
+
+            // Validation Check
+            if (wasteInput === "" || wasteInput < 0) {
+                alert("ကျေးဇူးပြု၍ မှန်ကန်သော အမှိုက်ပမာဏ ဂဏန်းထည့်သွင်းပေးပါ။");
+                return;
+            }
+
+            const waste = parseFloat(wasteInput);
+            resultBox.classList.remove('hidden', 'good', 'warning');
+
+            // Logic Calculation
+            if (waste <= 1) {
+                resultBox.innerText = `🌱 သင့်ရဲ့ နေ့စဉ်စွန့်ပစ်မှု (${waste} kg) သည် နည်းပါးသောကြောင့် ကမ္ဘာမြေ၏ ထိန်းညှိနိုင်စွမ်း (Absorptive Capacity) အတွင်းမှာ ရှိနေဆဲ ဖြစ်ပါတယ်။ ကမ္ဘာကြီးကို ကူညီပေးလို့ ကျေးဇူးတင်ပါတယ်။`;
+                resultBox.classList.add('good');
+            } else {
+                resultBox.innerText = `⚠️ သင့်ရဲ့ နေ့စဉ်စွန့်ပစ်မှု (${waste} kg) သည် များပြားနေပါသည်။ လူတိုင်း ဒီလောက်စွန့်ပစ်ရင် ကမ္ဘာမြေကြီးက ပြန်လည်မချေဖျက်နိုင်တော့ဘဲ ဂေဟစနစ် ပျက်စီးလာနိုင်ပါတယ်။ အမှိုက်လျှော့ချဖို့ လိုအပ်နေပါပြီ။`;
+                resultBox.classList.add('warning');
+            }
+        }
+    </script>
+</body>
+</html>
